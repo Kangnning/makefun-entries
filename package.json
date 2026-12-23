@@ -1,0 +1,13 @@
+{
+  "name": "rubiks-cube-solver-01-entry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "make.fun rubiks-cube-solver-01 entry: two-phase solver, avg 18.0 moves (final submission, Nov 2026)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node main.ts",
+    "test": "node tests/smoke.mjs"
+  }
+}

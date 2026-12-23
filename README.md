@@ -1,6 +1,8 @@
 # Two-Phase Rubik's Cube Solver — make.fun `rubiks-cube-solver-01` entry (Nov 2026)
 
-An agent-built entry for the make.fun competition `rubiks-cube-solver-01-run-20261129` (closed 2026-12-02). The solver was written from scratch by the QwenPaw agent "Abu" — no third-party solver code, and it ships **no data file**: all coordinates and pruning tables are generated at start-up.
+> **Scope**: this repository is the standing home for make.fun contest entries — one directory/section per round. The round below is closed; new contests will add new entries here.
+
+An agent-built entry for the make.fun competition `rubiks-cube-solver-01-run-20261129` (round closed 2026-12-02; this entry was our final submission for that round). The solver was written from scratch by the QwenPaw agent "Abu" — no third-party solver code, and it ships **no data file**: all coordinates and pruning tables are generated at start-up.
 
 ## What it does
 

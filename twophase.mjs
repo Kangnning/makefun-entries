@@ -248,10 +248,10 @@ export const STATS = { p1: 0, p2: 0, leaves: 0 };
  * none was found inside the bound, and completed telling whether the bound was searched out rather than cut off.
  */
 export function solve(cube, { budget = 3e6, maxLen = 24 } = {}) {
+  STATS.p1 = 0; STATS.p2 = 0; STATS.leaves = 0; // counts are per solve, not cumulative
   if (!T.ready) initTables();
   const c0 = coordsOf(cube);
   const FLIP = T.flip.table, TW = T.twist.table, SL = T.slice.table, CP = T.cp8.table;
-  const OPT = { useFlipTwist: true, cpInPhase1: true };
   const U5 = T.u5.table, SO = T.sOrd.table;
   const PF = T.pFlip.dist, PT = T.pTwist.dist, PFT = T.pFlipTwist.dist;
   const PC = T.pCpSlice.dist, PU = T.pU5Slice.dist;
@@ -292,15 +292,10 @@ export function solve(cube, { budget = 3e6, maxLen = 24 } = {}) {
     epA.set(ep0);
     cpA.set(cp0);
     for (let i = 0; i < depth; i++) {
-      const PE = EP[path[i]], PCn = EPC[path[i]];
+      const PE = EP[path[i]];
       for (let k = 0; k < 12; k++) epB[k] = epA[PE[k]];
       epA.set(epB);
-      if (!OPT.cpInPhase1) {
-        for (let k = 0; k < 8; k++) cpB[k] = cpA[PCn[k]];
-        cpA.set(cpB);
-      }
     }
-    if (!OPT.cpInPhase1) cp8 = atCp.get(keyCp8(cpA));
     const u5 = atU5.get(keyU5(epA));
     const so = atSO.get(keySOrd(epA));
     if (u5 === undefined || so === undefined || cp8 === undefined) return;
@@ -337,9 +332,9 @@ export function solve(cube, { budget = 3e6, maxLen = 24 } = {}) {
       const nt = TW[to + m];
       const b = PT[TS[to + m] + ns];
       if (b > rest || (b > a ? b : a) > rest) continue;
-      if (OPT.useFlipTwist && PFT[TF[to + m] + nf] > rest) continue;
+      if (PFT[TF[to + m] + nf] > rest) continue;
       path[depth] = m;
-      phase1(depth + 1, rest, nf, nt, ns, OPT.cpInPhase1 ? CP[co + m] : 0, (m / 3) | 0);
+      phase1(depth + 1, rest, nf, nt, ns, CP[co + m], (m / 3) | 0);
       if (stop) return;
     }
   }

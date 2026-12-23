@@ -34,10 +34,13 @@ const RESCUE_NODES = 9_000_000;
 
 initTables();
 
-const ids = readdirSync(I, { withFileTypes: true })
+const entries = readdirSync(I, { withFileTypes: true });
+const ids = entries
   .filter((d) => d.isDirectory() && /^i\d{3}$/.test(d.name))
   .map((d) => d.name)
   .sort();
+const skipped = entries.length - ids.length;
+if (skipped) console.error(`${skipped} entr${skipped === 1 ? 'y' : 'ies'} in ${I} do not match i### and were not answered`);
 
 /** The shortest turn sequence that solves this cube, seen down the three axes. */
 function search(cube, budget, maxLen) {
@@ -59,7 +62,8 @@ for (const id of ids) {
     if (!cube.isSolved()) {
       moves = search(cube, NODES, MAX_LEN) ?? search(cube, RESCUE_NODES, RESCUE_LEN) ?? [];
     }
-  } catch {
+  } catch (e) {
+    console.error(`${id}: ${e?.message ?? e} — answering an empty solution`);
     moves = []; // a well-formed empty answer still counts as answered; an exception would take the whole set with it
   }
   mkdirSync(join(O, id), { recursive: true });

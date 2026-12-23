@@ -24,6 +24,7 @@ Reads ten scrambled instances (`cube.txt`, 54 facelets in Kociemba's order) from
 | Runtime | ~33 s per set (60 s limit), ~3.2M nodes/s |
 | Determinism | 3 runs, identical output |
 | Node budgets | 3M per axis / 9M rescue allowance |
+- Reproduce: point `MAKEFUN_INPUT_DIR` at the harness layout (`i###/cube.txt`) and run `node main.ts`; the 18.0-move average is the make.fun grader's measurement on the 2026-12-02 set
 | Standing | practice-board est. ~700–750k pts vs 843,270 for all-optimal leaders (outside top-100; the round paid top-50). A link-validation exercise — no prize sought |
 
 ## Run

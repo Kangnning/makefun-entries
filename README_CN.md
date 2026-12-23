@@ -36,6 +36,6 @@ MAKEFUN_INPUT_DIR=./in MAKEFUN_OUTPUT_DIR=./out node main.ts
 
 ## 记录
 
-`records/entries.txt` — 两轮 entry id、claim code 与 commit（v1 `01a229bc` @ `edbd3f03`，v2 `01a229e0` @ `7eef255`）。`.makefun/freshness.json` — drand 锚定与收款钱包。
+`records/entries.txt` — 两轮 entry id 与 commit（v1 `01a229bc` @ `edbd3f03`，v2 `01a229e0` @ `7eef255`）；claim code 属凭证，留在私有工作区不上传。`.makefun/freshness.json` — drand 新鲜度锚定。
 
 License: MIT

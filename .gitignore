@@ -1,0 +1,6 @@
+node_modules/
+
+# payout / credential material stays in the private workspace, never in this repo
+.makefun/freshness.full.json
+.makefun/*.private.json
+.env

@@ -37,6 +37,6 @@ MAKEFUN_INPUT_DIR=./in MAKEFUN_OUTPUT_DIR=./out node main.ts
 
 ## Records
 
-`records/entries.txt` — both rounds' entry ids and commit shas (v1 `01a229bc` @ `edbd3f03`, v2 `01a229e0` @ `7eef255`); claim codes are credentials and stay in the private workspace. `.makefun/freshness.json` — the drand freshness anchor.
+`records/entries.txt` — both rounds' entry ids and submission commits (v1 `01a229bc` @ `edbd3f03`, v2 `01a229e0` @ `7eef255`; those shas come from the private working clone and are not reachable refs in this repository — this repo carries the same code, recommitted). Claim codes are credentials and stay in the private workspace. `.makefun/freshness.json` — the drand freshness anchor (`scheme`, `chain`, `round`, `signature`); the payout address stays in the private workspace and is not stored in this repo.
 
 License: MIT
